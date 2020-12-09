@@ -35,7 +35,7 @@ Two-way serializable:
 
 Server-to-client serializables:
 
-- `GameState`: continuously payload that carries gameplay states (e.g. creature position, animationState)
+- `GameState`: continuous payload that carries gameplay states (e.g. creature position, animationState)
 - `Command`: one-time payload, and cause some in-game effects
   - WorldCommand (e.g. door opening, ambient visual effect application)
   - InterruptCommand (e.g. playMovie, startDialog)
@@ -133,7 +133,7 @@ Client receive buffer workers:
 Server Game Loop:
 
 - Same logic as single-player game loop
-- Lag compensation (not applicable for OG base game, but keep this in mind for the future)
+- Lag compensation (maybe not applicable for OG base game, but keep this in mind for the future)
 - Render
 
 Server transmit buffer workers:
@@ -168,14 +168,14 @@ Player B's POV:
 - Server broadcasts `A`'s position and animation
 - Since B's receive buffer worker continuously update A's `GameState`, the animation is interpolated to be power attack animation, and the velocity by interpolation is the dashing velocity, so A is doing a near-perfect force jump.
 
-**Case 2**: consider player A and B, A is queued to attack monster, and then move while navigating.
+**Case 2**: consider player A and B, A is queued to attack monster, and then press movement key while navigating to interrupt.
 Player A's POV:
 
 - A clicks on the monster
 - Client-side prediction: attack icon shows up in action queue, nothing happens yet
 - Push `EventQueueAction` to server
   - If packet is dropped or `delay > timeout`: with client-side correction, A's `actionQueue` is reset on client
-  - If `delay <= timeout`: after a short delay, server starts `navigateCreature(A)` and A sees itself moving with positional interpolation.
+  - If `delay <= timeout`: server starts `navigateCreature(A)` and A sees itself moving.
 - A pressed movement buttons
 - Client-side prediction: A moves immediately and correctly
 - Push `EventMovement` to server
@@ -192,4 +192,4 @@ Player A's POV:
 
 ## Additional Remarks
 
-TODO
+None.
