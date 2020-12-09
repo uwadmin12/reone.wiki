@@ -125,7 +125,7 @@ Client Game Loop:
 
 Client receive buffer workers:
 
-- Update `GameState` (if not busy); and in the case of client player, decide correction
+- Update `GameState`; decide  correction
 - Handle `Command`, apply effects
 
 ### Server Architecture
@@ -139,6 +139,7 @@ Server Game Loop:
 Server transmit buffer workers:
 
 - Broadcast `GameState`, by default 10 times per second.
+  - Use delta compression to minimize traffic
   - Only worry about moveable objects in render-range, otherwise there are simply too much traffic
   - If necessary, broadcast 10 `GameState`s at once by rotation
 - Broadcast any `Command` as soon as they become available
