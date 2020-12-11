@@ -9,14 +9,18 @@
     - [Client Architecture](#client-architecture)
     - [Server Architecture](#server-architecture)
   - [Scenario Testing](#scenario-testing)
-  - [Additional Remarks](#additional-remarks)
+  - [Game State Construction](#game-state-construction)
 
 ## Useful Resources
 
-- [Q3 UDP Architecture](https://web.archive.org/web/20190425175004/http://trac.bookofhook.com/bookofhook/trac.cgi/wiki/Quake3Networking)
+- [Q3 UDP Architecture](https://web.archive.org/web/20190425175004/http://trac.bookofhook.com/bookofhook/trac.cgi/wiki/Quake3Networking), and [Another Analysis](https://fabiensanglard.net/quake3/network.php)
+- [Q3 Source Code](https://github.com/id-Software/Quake-III-Arena/tree/master/code/cgame)
 - [Source Engine Networking](https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking): note the interpolation, input prediction and lag compensation.
 - [Prediction and Compensation Tutorial](https://www.gabrielgambetta.com/client-server-game-architecture.html)
 - [UDP over SSH Tunnel](https://www.qcnetwork.com/vince/doc/divers/udp_over_ssh_tunnel.html)
+- [Delta compression, interesting read](https://stackoverflow.com/questions/29310983/what-application-game-state-delta-compression-techniques-algorithm-do-exist)
+- [`boost::asio` Tutorials](https://www.boost.org/doc/libs/1_74_0/doc/html/boost_asio/tutorial.html), and [Anatomy](https://www.boost.org/doc/libs/1_74_0/doc/html/boost_asio/overview/core/basics.html)
+- [UDP Structure Overview](https://docs.microsoft.com/en-us/archive/msdn-magazine/2006/february/udp-delivers-take-total-control-of-your-networking-with-net-and-udp)
 
 ## Requirements
 
@@ -191,6 +195,9 @@ Player A's POV:
 - Server broadcasts `GameState`
 - A sees dueling animation play out
 
-## Additional Remarks
+## Game State Construction
 
-None.
+| Class           | Relevant Fields                                        |
+| --------------- | ------------------------------------------------------ |
+| `SpatialObject` | `position`, `heading`                                  |
+| `Creature`      | `position`, `heading`, `animState`, `HP`, `equipments` |
